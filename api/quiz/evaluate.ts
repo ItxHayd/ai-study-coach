@@ -3,8 +3,7 @@ import { z } from 'zod'
 import { computeNextReview } from '../../shared/spacedRepetition.js'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
-import { buildAnswerEvaluatorPrompt } from '../_lib/skills.js'
+import { buildAnswerEvaluatorPrompt } from '../_lib/skills'
 
 const EvaluateAnswerSchema = z.object({
   questionId: z.string().uuid(),

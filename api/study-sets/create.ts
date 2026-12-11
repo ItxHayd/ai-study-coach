@@ -9,8 +9,7 @@ import {
   buildLessonArchitectPrompt,
   buildQuizMasterPrompt,
   verifyQuoteInSource,
-// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
-} from '../_lib/skills.js'
+} from '../_lib/skills'
 
 const CreateStudySetRequestSchema = z.object({
   titleHint: z.string().max(140).optional(),

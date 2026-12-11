@@ -3,8 +3,7 @@ import { z } from 'zod'
 import type { GeneratedQuestion } from '../../shared/schemas.js'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
-import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills.js'
+import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills'
 
 const GenerateQuizSchema = z.object({
   studySetId: z.string().uuid(),

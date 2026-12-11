@@ -2,8 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
-import { buildAssignmentGraderPrompt } from '../_lib/skills.js'
+import { buildAssignmentGraderPrompt } from '../_lib/skills'
 
 const GradeAssignmentSchema = z.object({
   assignmentId: z.string().uuid(),

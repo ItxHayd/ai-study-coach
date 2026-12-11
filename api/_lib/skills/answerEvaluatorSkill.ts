@@ -1,6 +1,6 @@
-import type { SourceMode } from '../../../shared/schemas'
-import { ShortAnswerEvalOutputSchema } from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+import type { SourceMode } from '../../../shared/schemas.js'
+import { ShortAnswerEvalOutputSchema } from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const ANSWER_EVALUATOR_META = {
   id: 'answer-evaluator',

@@ -1,8 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
-import { requireAuth } from '../_lib/auth'
-import { runGeminiSkill } from '../_lib/geminiRunner'
-import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills'
+import type { GeneratedQuestion } from '../../shared/schemas.js'
+import { requireAuth } from '../_lib/auth.js'
+import { runGeminiSkill } from '../_lib/geminiRunner.js'
+// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
+import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills.js'
 
 const GenerateQuizSchema = z.object({
   studySetId: z.string().uuid(),
@@ -62,7 +64,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       conceptMap.set(c.name.toLowerCase(), c.id)
     }
 
-    const rows = generated.questions.map((q) => {
+    const rows = generated.questions.map((q: GeneratedQuestion) => {
       const quoteCheck = verifyQuoteInSource(
         q.source_quote,
         studySet.source_text,

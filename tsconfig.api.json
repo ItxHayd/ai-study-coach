@@ -3,6 +3,9 @@
     "target": "ES2023",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "paths": {
+      "*": ["./*"]
+    },
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,

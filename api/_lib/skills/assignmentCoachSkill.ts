@@ -1,9 +1,9 @@
-import type { AssignmentType, Difficulty, SourceMode } from '../../../shared/schemas'
+import type { AssignmentType, Difficulty, SourceMode } from '../../../shared/schemas.js'
 import {
   AssignmentGradingOutputSchema,
   GeneratedAssignmentSchema,
-} from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+} from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const ASSIGNMENT_COACH_META = {
   id: 'assignment-coach',

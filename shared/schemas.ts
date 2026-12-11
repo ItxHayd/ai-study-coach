@@ -51,6 +51,7 @@ export const LessonCitationSchema = z.object({
   location_hint: z.string().default('Source passage'),
   grounding_status: GroundingStatusSchema,
 })
+export type LessonCitation = z.infer<typeof LessonCitationSchema>
 
 export const LessonSectionSchema = z.object({
   heading: z.string().min(1),
@@ -59,6 +60,7 @@ export const LessonSectionSchema = z.object({
   key_takeaway: z.string().min(1),
   citations: z.array(LessonCitationSchema),
 })
+export type LessonSection = z.infer<typeof LessonSectionSchema>
 
 export const GeneratedLessonSchema = z.object({
   order_index: z.number().int(),
@@ -66,6 +68,7 @@ export const GeneratedLessonSchema = z.object({
   learning_objectives: z.array(z.string().min(1)).min(1),
   sections: z.array(LessonSectionSchema).min(1),
 })
+export type GeneratedLesson = z.infer<typeof GeneratedLessonSchema>
 
 export const LessonSuiteOutputSchema = z.object({
   lessons: z.array(GeneratedLessonSchema).min(1),
@@ -97,6 +100,7 @@ export const GeneratedQuestionSchema = z.object({
   source_quote: z.string().nullable(),
   grounding_status: GroundingStatusSchema,
 })
+export type GeneratedQuestion = z.infer<typeof GeneratedQuestionSchema>
 
 export const QuizGenerationOutputSchema = z.object({
   questions: z.array(GeneratedQuestionSchema).min(1),

@@ -1,6 +1,6 @@
-import type { Difficulty, SourceMode } from '../../../shared/schemas'
-import { ConceptExtractionOutputSchema } from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+import type { Difficulty, SourceMode } from '../../../shared/schemas.js'
+import { ConceptExtractionOutputSchema } from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const CONCEPT_EXTRACTOR_META = {
   id: 'concept-extractor',

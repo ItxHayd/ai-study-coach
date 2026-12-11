@@ -1,14 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
-import { DifficultySchema, SourceModeSchema } from '../../shared/schemas'
-import { requireAuth } from '../_lib/auth'
-import { runGeminiSkill } from '../_lib/geminiRunner'
+import { DifficultySchema, SourceModeSchema } from '../../shared/schemas.js'
+import type { ExtractedConcept, GeneratedLesson, LessonCitation, GeneratedQuestion, LessonSection } from '../../shared/schemas.js'
+import { requireAuth } from '../_lib/auth.js'
+import { runGeminiSkill } from '../_lib/geminiRunner.js'
 import {
   buildConceptExtractorPrompt,
   buildLessonArchitectPrompt,
   buildQuizMasterPrompt,
   verifyQuoteInSource,
-} from '../_lib/skills'
+// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
+} from '../_lib/skills.js'
 
 const CreateStudySetRequestSchema = z.object({
   titleHint: z.string().max(140).optional(),
@@ -52,7 +54,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       temperature: conceptPrompt.meta.temperature,
     })
 
-    const verifiedConcepts = extracted.concepts.map((c) => {
+    const verifiedConcepts = extracted.concepts.map((c: ExtractedConcept) => {
       const check = verifyQuoteInSource(c.source_quote, sourceText, sourceMode)
       return {
         ...c,
@@ -78,7 +80,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       title: extracted.title,
       difficulty,
       sourceText,
-      concepts: verifiedConcepts.map((c) => ({
+      concepts: verifiedConcepts.map((c: ExtractedConcept) => ({
         name: c.name,
         summary: c.summary,
         source_quote: c.source_quote,
@@ -111,14 +113,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let unverifiedQuotesCount = 0
     const flaggedClaims: { claim: string; issue: string; suggested_fix: string }[] = []
 
-    const verifiedLessons = lessonSuite.lessons.map((lesson) => ({
+    const verifiedLessons = lessonSuite.lessons.map((lesson: GeneratedLesson) => ({
       ...lesson,
-      sections: lesson.sections.map((section) => ({
+      sections: lesson.sections.map((section: LessonSection) => ({
         ...section,
         citations:
           sourceMode === 'topic_guided'
             ? []
-            : section.citations.map((cit) => {
+            : section.citations.map((cit: LessonCitation) => {
                 const check = verifyQuoteInSource(cit.quote, sourceText, sourceMode)
                 if (check.verified) {
                   verifiedQuotesCount++
@@ -184,7 +186,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { data: insertedConcepts, error: conceptsError } = await auth.supabase
       .from('study_concepts')
       .insert(
-        verifiedConcepts.map((c) => ({
+        verifiedConcepts.map((c: ExtractedConcept) => ({
           user_id: auth.user.id,
           study_set_id: studySet.id,
           name: c.name,
@@ -207,7 +209,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const { error: lessonsError } = await auth.supabase.from('lessons').insert(
-      verifiedLessons.map((l) => ({
+      verifiedLessons.map((l: GeneratedLesson) => ({
         user_id: auth.user.id,
         study_set_id: studySet.id,
         order_index: l.order_index,
@@ -223,7 +225,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const { error: quizError } = await auth.supabase.from('quiz_questions').insert(
-      quizSuite.questions.map((q) => {
+      quizSuite.questions.map((q: GeneratedQuestion) => {
         const quoteCheck = verifyQuoteInSource(q.source_quote, sourceText, sourceMode)
         const matchedConceptId =
           conceptMap.get(q.concept_name.toLowerCase()) ?? insertedConcepts[0]?.id ?? null

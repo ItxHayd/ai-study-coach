@@ -1,6 +1,6 @@
-import type { Difficulty, ExtractedConcept, SourceMode } from '../../../shared/schemas'
-import { LessonSuiteOutputSchema } from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+import type { Difficulty, ExtractedConcept, SourceMode } from '../../../shared/schemas.js'
+import { LessonSuiteOutputSchema } from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const LESSON_ARCHITECT_META = {
   id: 'lesson-architect',

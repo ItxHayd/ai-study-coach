@@ -1,6 +1,6 @@
-import type { LessonSuiteOutput, SourceMode } from '../../../shared/schemas'
-import { GroundingAuditOutputSchema } from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+import type { LessonSuiteOutput, SourceMode } from '../../../shared/schemas.js'
+import { GroundingAuditOutputSchema } from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const GROUNDING_AUDITOR_META = {
   id: 'grounding-auditor',

@@ -1,6 +1,6 @@
-import type { Difficulty, SourceMode } from '../../../shared/schemas'
-import { QuizGenerationOutputSchema } from '../../../shared/schemas'
-import { buildGroundingContract } from './groundingProtocol'
+import type { Difficulty, SourceMode } from '../../../shared/schemas.js'
+import { QuizGenerationOutputSchema } from '../../../shared/schemas.js'
+import { buildGroundingContract } from './groundingProtocol.js'
 
 export const QUIZ_MASTER_META = {
   id: 'quiz-master',

@@ -1,9 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
-import { AssignmentTypeSchema } from '../../shared/schemas'
-import { requireAuth } from '../_lib/auth'
-import { runGeminiSkill } from '../_lib/geminiRunner'
-import { buildAssignmentGeneratorPrompt } from '../_lib/skills'
+import { AssignmentTypeSchema } from '../../shared/schemas.js'
+import { requireAuth } from '../_lib/auth.js'
+import { runGeminiSkill } from '../_lib/geminiRunner.js'
+// @ts-ignore - .js extension required for Vercel Node.js runtime; resolves to skills.ts at build time
+import { buildAssignmentGeneratorPrompt } from '../_lib/skills.js'
 
 const GenerateAssignmentSchema = z.object({
   studySetId: z.string().uuid(),
@@ -62,8 +63,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const targetIds = generated.target_concept_names
-      .map((name) => conceptMap.get(name.toLowerCase()))
-      .filter((id): id is string => Boolean(id))
+      .map((name: string) => conceptMap.get(name.toLowerCase()))
+      .filter((id: string | undefined): id is string => Boolean(id))
 
     const { data: assignment, error: insertErr } = await auth.supabase
       .from('assignments')

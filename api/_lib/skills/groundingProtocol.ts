@@ -1,4 +1,4 @@
-import type { GroundingStatus, SourceMode } from '../../../shared/schemas'
+import type { GroundingStatus, SourceMode } from '../../../shared/schemas.js'
 
 /**
  * Shared epistemic grounding rules injected into every Gemini study skill.

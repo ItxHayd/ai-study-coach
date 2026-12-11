@@ -21,10 +21,3 @@ Copy `.env.example` to `.env.local` for local development and set the same varia
 - `GEMINI_API_KEY` — Server-only Gemini API key (never prefixed with `VITE_`)
 - `GEMINI_MODEL` — Optional override (defaults to `gemini-2.5-flash`)
 
-## Development & Verification
-```bash
-npm install
-npx vercel dev       # Runs Vite frontend + /api/* Vercel serverless routes together
-npm run build        # Typechecks frontend and builds production bundle
-npm test             # Runs Vitest unit tests (when configured) or npx vitest run
-```

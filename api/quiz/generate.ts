@@ -3,7 +3,7 @@ import { z } from 'zod'
 import type { GeneratedQuestion } from '../../shared/schemas.js'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills'
+import { buildQuizMasterPrompt, verifyQuoteInSource } from '../_lib/skills/index.js'
 
 const GenerateQuizSchema = z.object({
   studySetId: z.string().uuid(),

@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { AssignmentTypeSchema } from '../../shared/schemas.js'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-import { buildAssignmentGeneratorPrompt } from '../_lib/skills'
+import { buildAssignmentGeneratorPrompt } from '../_lib/skills/index.js'
 
 const GenerateAssignmentSchema = z.object({
   studySetId: z.string().uuid(),

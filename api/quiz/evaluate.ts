@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { computeNextReview } from '../../shared/spacedRepetition.js'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-import { buildAnswerEvaluatorPrompt } from '../_lib/skills'
+import { buildAnswerEvaluatorPrompt } from '../_lib/skills/index.js'
 
 const EvaluateAnswerSchema = z.object({
   questionId: z.string().uuid(),

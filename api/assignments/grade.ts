@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
 import { requireAuth } from '../_lib/auth.js'
 import { runGeminiSkill } from '../_lib/geminiRunner.js'
-import { buildAssignmentGraderPrompt } from '../_lib/skills'
+import { buildAssignmentGraderPrompt } from '../_lib/skills/index.js'
 
 const GradeAssignmentSchema = z.object({
   assignmentId: z.string().uuid(),

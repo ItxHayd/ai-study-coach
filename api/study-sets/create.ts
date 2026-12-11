@@ -9,7 +9,7 @@ import {
   buildLessonArchitectPrompt,
   buildQuizMasterPrompt,
   verifyQuoteInSource,
-} from '../_lib/skills'
+} from '../_lib/skills/index.js'
 
 const CreateStudySetRequestSchema = z.object({
   titleHint: z.string().max(140).optional(),
